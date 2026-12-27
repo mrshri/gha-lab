@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GhaLab.Api/GhaLab.Api.csproj" />
+  <Project Path="GhaLab.Tests/GhaLab.Tests.csproj" />
+</Solution>

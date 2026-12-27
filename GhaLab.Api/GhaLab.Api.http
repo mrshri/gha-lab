@@ -1,0 +1,11 @@
+@GhaLab.Api_HostAddress = http://localhost:5117
+
+GET {{GhaLab.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{GhaLab.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
