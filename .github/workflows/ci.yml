@@ -27,7 +27,29 @@ jobs:
          --results-directory TestResults
       
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: test-results
           path: TestResults
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Gha-web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Gha-web/package-lock.json
+
+      - run: npm ci
+      - run: npm test -- --no-watch
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: Gha-web/dist
+      
