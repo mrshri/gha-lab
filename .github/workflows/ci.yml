@@ -27,7 +27,7 @@ jobs:
          --results-directory TestResults
       
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: test-results
           path: TestResults
