@@ -35,14 +35,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Gha-web
+        working-directory: gha-web
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: Gha-web/package-lock.json
+          cache-dependency-path: gha-web/package-lock.json
 
       - run: npm ci
       - run: npm test -- --no-watch
@@ -51,5 +51,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: web-dist
-          path: Gha-web/dist
+          path: gha-web/dist
       
