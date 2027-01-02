@@ -7,6 +7,14 @@ namespace GhaLab.Api.Controllers;
 public class FilesController : ControllerBase
 {
     [HttpGet]
-    public string Get(string name) =>
-        System.IO.File.ReadAllText(Path.Combine("data", name));
+    public IActionResult Get(string name)
+    {
+        var root = Path.GetFullPath("data") + Path.DirectorySeparatorChar;
+        var path = Path.GetFullPath(Path.Combine(root, name));
+
+        if (!path.StartsWith(root, StringComparison.Ordinal))
+            return BadRequest();
+
+        return Content(System.IO.File.ReadAllText(path));
+    }
 }
