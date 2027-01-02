@@ -9,12 +9,12 @@ public class FilesController : ControllerBase
     [HttpGet]
     public IActionResult Get(string name)
     {
-        var root = Path.GetFullPath("data") + Path.DirectorySeparatorChar;
-        var path = Path.GetFullPath(Path.Combine(root, name));
-
-        if (!path.StartsWith(root, StringComparison.Ordinal))
+        if (name.Contains("..") || name.Contains('/') || name.Contains('\\')
+            || Path.IsPathRooted(name))
+        {
             return BadRequest();
+        }
 
-        return Content(System.IO.File.ReadAllText(path));
+        return Content(System.IO.File.ReadAllText(Path.Combine("data", name)));
     }
 }
